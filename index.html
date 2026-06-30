@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jani Green — Patience pays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bone: #ECE7D8;
+    --bone-dim: #E2DCC8;
+    --forest: #1B3328;
+    --forest-soft: #24402F;
+    --ink: #16241C;
+    --leaf: #4F7A52;
+    --leaf-light: #8FB996;
+    --leaf-pale: #C9DCC8;
+    --gold: #C9A24B;
+    --gold-light: #E4C77E;
+    --clay: #B5613F;
+    --line: rgba(22,36,28,0.14);
+    --line-on-dark: rgba(236,231,216,0.18);
+    --display: 'Fraunces', serif;
+    --body: 'Public Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bone);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  img,svg{display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+  ::selection{background:var(--gold-light); color:var(--ink);}
+  :focus-visible{outline:2px solid var(--leaf); outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(236,231,216,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+    max-width:1180px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:600; font-size:1.2rem; letter-spacing:-0.01em; text-decoration:none;}
+  .brand .leafmark{width:26px; height:26px;}
+  .nav-links{display:flex; align-items:center; gap:28px; font-size:0.92rem;}
+  .nav-links a{text-decoration:none; color:var(--forest); opacity:0.8; transition:opacity .15s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    background:var(--forest); color:var(--bone); padding:9px 18px; border-radius:100px;
+    font-size:0.88rem; font-weight:600; text-decoration:none; white-space:nowrap;
+  }
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:72px 0 56px;}
+  .eyebrow{
+    font-family:var(--mono); text-transform:uppercase; letter-spacing:0.12em; font-size:0.74rem;
+    color:var(--leaf); display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--gold); display:inline-block;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:start;}
+  @media (max-width:920px){ .hero-grid{grid-template-columns:1fr;} }
+
+  h1.headline{
+    font-family:var(--display); font-weight:500; font-size:clamp(2.4rem, 4.6vw, 4rem);
+    line-height:1.04; letter-spacing:-0.02em; margin:0 0 22px;
+  }
+  h1.headline em{font-style:italic; font-weight:500; color:var(--leaf);}
+  .hero-sub{font-size:1.08rem; color:var(--forest); opacity:0.86; max-width:46ch; margin:0 0 28px;}
+  .hero-sub b{color:var(--ink); opacity:1; font-weight:600;}
+
+  .stat-row{display:flex; gap:32px; margin-top:36px; flex-wrap:wrap;}
+  .stat{border-left:2px solid var(--gold); padding-left:14px;}
+  .stat .num{font-family:var(--mono); font-size:1.7rem; font-weight:500; color:var(--forest); line-height:1;}
+  .stat .lab{font-size:0.82rem; opacity:0.7; margin-top:6px; max-width:20ch;}
+
+  /* ---------- DEMO CARD (signature interactive checkout) ---------- */
+  .demo-card{
+    background:var(--forest); color:var(--bone); border-radius:22px; padding:26px;
+    box-shadow:0 24px 60px -24px rgba(20,32,25,0.45);
+    position:relative; overflow:hidden;
+  }
+  .demo-card::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(120% 80% at 100% 0%, rgba(201,162,75,0.15), transparent 60%);
+  }
+  .demo-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px;}
+  .demo-tag{font-family:var(--mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; opacity:0.65;}
+  .demo-title{font-family:var(--display); font-size:1.32rem; font-weight:500; margin:4px 0 2px;}
+  .demo-price{font-family:var(--mono); font-size:1.5rem; color:var(--gold-light);}
+
+  .toggle-row{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:14px 0; border-top:1px solid var(--line-on-dark);
+  }
+  .toggle-copy{font-size:0.88rem; max-width:62%;}
+  .toggle-copy .tlabel{font-weight:600; display:block; margin-bottom:2px;}
+  .toggle-copy .thint{opacity:0.65; font-size:0.8rem;}
+
+  .switch{
+    position:relative; width:46px; height:26px; flex:none; border-radius:100px;
+    background:rgba(236,231,216,0.22); border:none; cursor:pointer; padding:0;
+  }
+  .switch::after{
+    content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%;
+    background:var(--bone); transition:transform .22s cubic-bezier(.4,0,.2,1), background .22s;
+  }
+  .switch[aria-checked="true"]{background:var(--leaf);}
+  .switch[aria-checked="true"]::after{transform:translateX(20px); background:var(--gold-light);}
+
+  .ad-slot{
+    max-height:0; opacity:0; overflow:hidden;
+    transition:max-height .35s ease, opacity .3s ease, margin .35s ease;
+    margin-top:0;
+  }
+  .ad-slot.open{max-height:130px; opacity:1; margin-top:4px;}
+  .ad-inner{
+    background:rgba(181,97,63,0.18); border:1px solid rgba(181,97,63,0.45); border-radius:12px;
+    padding:12px 14px; font-size:0.82rem;
+  }
+  .ad-inner .ad-from{font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--clay); opacity:0.95;}
+  .ad-inner .ad-line{margin-top:4px; opacity:0.9;}
+
+  .demo-summary{
+    margin-top:18px; padding-top:16px; border-top:1px solid var(--line-on-dark);
+    display:flex; flex-direction:column; gap:8px; font-size:0.88rem;
+  }
+  .demo-summary .row{display:flex; justify-content:space-between;}
+  .demo-summary .row.total{font-weight:600; font-size:1.02rem; padding-top:8px; border-top:1px dashed var(--line-on-dark); margin-top:4px;}
+  .demo-summary .row .val{font-family:var(--mono);}
+  .demo-summary .val.good{color:var(--gold-light);}
+
+  .kitty-strip{display:flex; align-items:center; gap:10px; margin-top:16px;}
+  .kitty-strip .kitty-label{font-size:0.76rem; opacity:0.7; font-family:var(--mono);}
+  .leaf-row{display:flex; gap:3px; flex-wrap:wrap; flex:1;}
+  .leaf-row svg{width:16px; height:16px; opacity:0.18; transition:opacity .3s, transform .3s;}
+  .leaf-row svg.filled{opacity:1; transform:scale(1.05);}
+
+  .checkout-btn{
+    width:100%; margin-top:18px; background:var(--gold); color:var(--ink); border:none; border-radius:12px;
+    padding:13px; font-family:var(--body); font-weight:700; font-size:0.92rem; cursor:pointer;
+    transition:background .15s, transform .1s;
+  }
+  .checkout-btn:hover{background:var(--gold-light);}
+  .checkout-btn:active{transform:scale(0.99);}
+  .replay-hint{text-align:center; font-size:0.74rem; opacity:0.55; margin-top:9px;}
+
+  /* ---------- SECTION SCAFFOLDING ---------- */
+  section{padding:96px 0;}
+  .section-head{max-width:640px; margin-bottom:54px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  h2.section-title{font-family:var(--display); font-weight:500; font-size:clamp(1.9rem,3.2vw,2.7rem); letter-spacing:-0.015em; margin:0 0 14px;}
+  .section-body{opacity:0.82; font-size:1.02rem; max-width:58ch;}
+
+  .pillar-divider{height:1px; background:var(--line); max-width:1180px; margin:0 auto;}
+
+  /* ---------- PILLAR 1: SCARCE ADVERTISING ---------- */
+  .pillar-grid{display:grid; grid-template-columns:0.95fr 1.05fr; gap:54px; align-items:start;}
+  @media (max-width:920px){ .pillar-grid{grid-template-columns:1fr;} }
+
+  .chip-row{display:flex; flex-wrap:wrap; gap:10px; margin:24px 0;}
+  .chip{
+    border:1.5px solid var(--line); background:transparent; border-radius:100px; padding:9px 16px;
+    font-size:0.85rem; font-family:var(--body); cursor:pointer; color:var(--ink); transition:all .15s;
+  }
+  .chip.active{background:var(--forest); border-color:var(--forest); color:var(--bone);}
+  .chip:hover:not(.active){border-color:var(--leaf); color:var(--leaf);}
+
+  .ad-board{
+    background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px; min-height:330px;
+    position:relative;
+  }
+  .ad-board-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+  .ad-board-head .lbl{font-family:var(--mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; opacity:0.55;}
+  .ad-empty{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+    min-height:220px; gap:10px; opacity:0.55;
+  }
+  .ad-empty svg{width:38px; height:38px; opacity:0.5;}
+  .ad-result{display:none;}
+  .ad-result.show{display:block; animation:rise .4s ease;}
+  @keyframes rise{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+  .ad-card{
+    border:1px solid var(--line); border-radius:14px; padding:18px; background:var(--bone-dim);
+  }
+  .ad-card .sponsor{font-family:var(--mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--clay);}
+  .ad-card .headline{font-family:var(--display); font-size:1.2rem; margin:6px 0 4px;}
+  .ad-card .body{font-size:0.88rem; opacity:0.78;}
+  .split-bar{display:flex; height:10px; border-radius:6px; overflow:hidden; margin:18px 0 10px; border:1px solid var(--line);}
+  .split-bar .platform{background:var(--forest-soft);}
+  .split-bar .customer{background:var(--gold);}
+  .split-legend{display:flex; justify-content:space-between; font-size:0.78rem; font-family:var(--mono);}
+  .split-legend span.dot{width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:6px;}
+  .earn-line{display:flex; align-items:baseline; justify-content:space-between; margin-top:16px; padding-top:14px; border-top:1px dashed var(--line);}
+  .earn-line .lab{font-size:0.86rem; opacity:0.75;}
+  .earn-line .amt{font-family:var(--mono); font-size:1.5rem; color:var(--leaf); font-weight:500;}
+
+  .compare-note{
+    margin-top:22px; padding:16px 18px; border-radius:12px; background:var(--bone-dim); border:1px solid var(--line);
+    font-size:0.85rem; opacity:0.85;
+  }
+
+  /* ---------- PILLAR 2: IMPULSE SAVING ---------- */
+  .goal-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:36px;}
+  @media (max-width:860px){ .goal-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .goal-grid{grid-template-columns:1fr;} }
+
+  .goal-card{
+    background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .goal-top{display:flex; justify-content:space-between; align-items:flex-start;}
+  .goal-cat{font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.07em; opacity:0.55;}
+  .goal-name{font-family:var(--display); font-size:1.12rem; margin:4px 0 0;}
+  .goal-amt{font-family:var(--mono); font-size:0.82rem; opacity:0.7;}
+  .goal-leaves{display:flex; flex-wrap:wrap; gap:3px; min-height:38px; align-content:flex-start;}
+  .goal-leaves svg{width:15px; height:15px; opacity:0.16; transition:opacity .25s, transform .25s;}
+  .goal-leaves svg.filled{opacity:1;}
+  .goal-pct{font-family:var(--mono); font-size:0.78rem; opacity:0.65;}
+  .savers{display:flex; align-items:center; gap:8px;}
+  .saver-avatars{display:flex;}
+  .saver-avatars span{
+    width:24px; height:24px; border-radius:50%; border:2px solid #fff; margin-left:-8px;
+    font-size:0.62rem; display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--mono);
+  }
+  .saver-avatars span:first-child{margin-left:0;}
+  .savers-label{font-size:0.74rem; opacity:0.6;}
+  .goal-actions{display:flex; gap:8px; margin-top:4px;}
+  .btn-mini{
+    flex:1; border:1.5px solid var(--line); background:transparent; border-radius:9px; padding:9px 8px;
+    font-size:0.78rem; font-family:var(--body); font-weight:600; cursor:pointer; color:var(--ink); transition:all .15s;
+  }
+  .btn-mini.primary{background:var(--leaf); border-color:var(--leaf); color:#fff;}
+  .btn-mini:hover{border-color:var(--leaf); color:var(--leaf);}
+  .btn-mini.primary:hover{background:var(--forest); border-color:var(--forest); color:#fff;}
+
+  .roundup-box{
+    margin-top:44px; background:var(--forest); color:var(--bone); border-radius:18px; padding:28px;
+    display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center;
+  }
+  @media (max-width:700px){ .roundup-box{grid-template-columns:1fr;} }
+  .roundup-box h3{font-family:var(--display); font-weight:500; font-size:1.3rem; margin:0 0 8px;}
+  .roundup-box p{opacity:0.78; font-size:0.92rem; margin:0; max-width:48ch;}
+  .roundup-demo{display:flex; align-items:center; gap:14px; font-family:var(--mono);}
+  .roundup-demo .arrow{opacity:0.5;}
+  .roundup-demo .before, .roundup-demo .after{font-size:1.1rem;}
+  .roundup-demo .after{color:var(--gold-light);}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:40px;}
+  @media (max-width:860px){ .steps{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .steps{grid-template-columns:1fr;} }
+  .step{border-top:2px solid var(--forest); padding-top:16px;}
+  .step .step-no{font-family:var(--mono); font-size:0.78rem; color:var(--leaf);}
+  .step h4{font-family:var(--display); font-weight:500; font-size:1.08rem; margin:8px 0 6px;}
+  .step p{font-size:0.86rem; opacity:0.75; margin:0;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--forest); color:var(--bone); padding:64px 0 32px;}
+  .foot-grid{display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; padding-bottom:40px; border-bottom:1px solid var(--line-on-dark);}
+  .foot-brand{max-width:340px;}
+  .foot-brand .brand{color:var(--bone);}
+  .foot-brand p{opacity:0.65; font-size:0.88rem; margin-top:12px;}
+  .foot-cols{display:flex; gap:56px; flex-wrap:wrap;}
+  .foot-col h5{font-family:var(--mono); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; opacity:0.55; margin:0 0 14px;}
+  .foot-col a{display:block; text-decoration:none; opacity:0.8; font-size:0.88rem; margin-bottom:10px;}
+  .foot-col a:hover{opacity:1; color:var(--gold-light);}
+  .foot-bottom{display:flex; justify-content:space-between; padding-top:24px; font-size:0.78rem; opacity:0.55; flex-wrap:wrap; gap:8px;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <svg class="leafmark" viewBox="0 0 24 24" fill="none"><path d="M4 20C4 9 12 4 21 4C21 13 16 20 7 20C5.5 20 4.6 20 4 20Z" fill="#4F7A52"/><path d="M4 20C9 15 13 11 19 6" stroke="#1B3328" stroke-width="1.2" stroke-linecap="round"/></svg>
+      Jani Green
+    </a>
+    <nav class="nav-links">
+      <a href="#pillar-ads">Scarce advertising</a>
+      <a href="#pillar-save">Impulse saving</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <a class="nav-cta" href="#demo">Try the live demo</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Jani Green Pay · Swahili for "leaf" — growth that takes root before it shows</div>
+      <div class="hero-grid">
+        <div>
+          <h1 class="headline">Patience<br><em>pays.</em></h1>
+          <p class="hero-sub">
+            <b>1 in 5 households won't borrow</b> — not because they can't, but because they choose not to.
+            They pay cash, or they wait. Jani Green is built for them: ads only appear when you've said you're ready to buy,
+            and every checkout can quietly grow the thing you're saving for.
+          </p>
+          <div class="stat-row">
+            <div class="stat"><div class="num">20%</div><div class="lab">of households are credit-averse by choice, not access</div></div>
+            <div class="stat"><div class="num">0%</div><div class="lab">interest — Jani Green never lends</div></div>
+            <div class="stat"><div class="num">2</div><div class="lab">pillars: scarce advertising, impulse saving</div></div>
+          </div>
+        </div>
+
+        <div class="demo-card" id="demo">
+          <div class="demo-head">
+            <div>
+              <div class="demo-tag">Live checkout demo</div>
+              <div class="demo-title">Knife Skills Intensive</div>
+              <div style="font-size:0.78rem; opacity:0.6;">6-week cooking class · Westlands Culinary Studio</div>
+            </div>
+            <div class="demo-price">KES 12,000</div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-copy">
+              <span class="tlabel">Show me an ad I might actually want</span>
+              <span class="thint">Only sponsors matching what you've said you're ready to buy</span>
+            </div>
+            <button class="switch" id="adToggle" role="switch" aria-checked="false" aria-label="Toggle scarce advertising"></button>
+          </div>
+          <div class="ad-slot" id="adSlot">
+            <div class="ad-inner">
+              <div class="ad-from">Sponsor · Nairobi Kitchen Co.</div>
+              <div class="ad-line">Japanese knife sets, 12% off for class enrollees. 15% of this ad's spend is credited straight to your discount below.</div>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-copy">
+              <span class="tlabel">Round up to my Watamu kitty</span>
+              <span class="thint">Spare change rounds up and saves itself</span>
+            </div>
+            <button class="switch" id="roundToggle" role="switch" aria-checked="false" aria-label="Toggle round-up saving"></button>
+          </div>
+
+          <div class="demo-summary">
+            <div class="row"><span>Class fee</span><span class="val">KES 12,000</span></div>
+            <div class="row" id="rowAd" style="display:none;"><span>Ad-revenue discount</span><span class="val good">− KES 180</span></div>
+            <div class="row" id="rowRound" style="display:none;"><span>Rounded up to kitty</span><span class="val good">+ KES 80</span></div>
+            <div class="row total"><span>You pay today</span><span class="val" id="totalVal">KES 12,000</span></div>
+          </div>
+
+          <div class="kitty-strip">
+            <span class="kitty-label">WATAMU KITTY</span>
+            <div class="leaf-row" id="heroLeaves"></div>
+            <span class="kitty-label" id="heroPct">6%</span>
+          </div>
+
+          <button class="checkout-btn" id="checkoutBtn">Complete checkout</button>
+          <div class="replay-hint">Check out a few times — watch the kitty fill in, leaf by leaf.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pillar-divider"></div>
+
+  <!-- ===================== PILLAR 1: SCARCE ADVERTISING ===================== -->
+  <section id="pillar-ads">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Pillar one</div>
+        <h2 class="section-title">Scarce advertising</h2>
+        <p class="section-body">
+          Most feeds run on volume: thousands of impressions, most of them ignored, all of them paid for.
+          Jani Green runs on the opposite bet. We show one ad, to one ready buyer, and split what the sponsor
+          pays with the person who actually saw it. Tell us what you're ready for — the ads disappear until then.
+        </p>
+      </div>
+
+      <div class="pillar-grid">
+        <div>
+          <p style="font-size:0.92rem; opacity:0.75; margin-bottom:6px;">What are you ready to buy?</p>
+          <div class="chip-row" id="chipRow">
+            <button class="chip" data-cat="cooking">Cooking classes</button>
+            <button class="chip" data-cat="wood">Woodworking tools</button>
+            <button class="chip" data-cat="vacation">Vacation flights</button>
+            <button class="chip" data-cat="electronics">Electronics</button>
+          </div>
+          <div class="compare-note">
+            <b>The old way:</b> a mass campaign reaches 50,000 people to convert 40. <b>Jani Green's way:</b> a sponsor
+            reaches the 40 directly — and pays for certainty, not attention. The saving gets split with you.
+          </div>
+        </div>
+
+        <div class="ad-board">
+          <div class="ad-board-head">
+            <span class="lbl">Your ad slot</span>
+            <span class="lbl" id="slotStatus">Empty — no interest indicated</span>
+          </div>
+          <div class="ad-empty" id="adEmptyState">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span>Pick something above — this space stays empty until then.</span>
+          </div>
+          <div class="ad-result" id="adResult">
+            <div class="ad-card">
+              <div class="sponsor" id="resSponsor">Sponsor</div>
+              <div class="headline" id="resHeadline">Headline</div>
+              <div class="body" id="resBody">Body copy</div>
+            </div>
+            <div class="split-bar"><div class="platform" style="width:60%"></div><div class="customer" style="width:40%"></div></div>
+            <div class="split-legend">
+              <span><span class="dot" style="background:var(--forest-soft);"></span>Platform &amp; sponsor reach 60%</span>
+              <span><span class="dot" style="background:var(--gold);"></span>Your discount 40%</span>
+            </div>
+            <div class="earn-line">
+              <span class="lab">Credited to your Jani wallet</span>
+              <span class="amt" id="resAmt">KES 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pillar-divider"></div>
+
+  <!-- ===================== PILLAR 2: IMPULSE SAVING ===================== -->
+  <section id="pillar-save">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Pillar two</div>
+        <h2 class="section-title">Impulse saving</h2>
+        <p class="section-body">
+          The impulse to want something now doesn't have to lead to debt. It can lead to a kitty.
+          Set a goal — a laptop, a trip, a class, a workshop — and let small moments at checkout fill it in.
+          Invite people to save alongside you, and watch it grow, leaf by leaf.
+        </p>
+      </div>
+
+      <div class="goal-grid" id="goalGrid"></div>
+
+      <div class="roundup-box">
+        <div>
+          <h3>Round up at checkout, every time</h3>
+          <p>We'll randomly prompt you to round your total up to the nearest 50, 100, or 500 shillings. The spare change skips your pocket and goes straight into whichever kitty you're filling.</p>
+        </div>
+        <div class="roundup-demo">
+          <span class="before" id="ruBefore">KES 4,260</span>
+          <span class="arrow">→</span>
+          <span class="after" id="ruAfter">KES 4,300</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pillar-divider"></div>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">The sequence</div>
+        <h2 class="section-title">No interest. No debt. Just a faster way to get ready.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-no">01</div>
+          <h4>Set a goal</h4>
+          <p>Name the thing you want and what it costs. Invite friends or family to save into it with you.</p>
+        </div>
+        <div class="step">
+          <div class="step-no">02</div>
+          <h4>Shop as usual</h4>
+          <p>Round-up prompts show up at checkout. Accept one, and the spare change moves to your kitty.</p>
+        </div>
+        <div class="step">
+          <div class="step-no">03</div>
+          <h4>Earn from scarce ads</h4>
+          <p>Tell us what you're ready for. The rare ad that matches pays you a share, straight into your discount.</p>
+        </div>
+        <div class="step">
+          <div class="step-no">04</div>
+          <h4>Buy it in cash</h4>
+          <p>When the kitty's full, you check out — no loan, no interest, nothing owed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <svg class="leafmark" viewBox="0 0 24 24" fill="none"><path d="M4 20C4 9 12 4 21 4C21 13 16 20 7 20C5.5 20 4.6 20 4 20Z" fill="#E4C77E"/><path d="M4 20C9 15 13 11 19 6" stroke="#1B3328" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Jani Green
+        </a>
+        <p>A digital commerce product for households who pay when they're ready. Built on scarce advertising and impulse saving — no credit, ever.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Product</h5>
+          <a href="#pillar-ads">Scarce advertising</a>
+          <a href="#pillar-save">Impulse saving</a>
+          <a href="#how">How it works</a>
+        </div>
+        <div class="foot-col">
+          <h5>Jani Green Pay</h5>
+          <a href="#demo">Live demo</a>
+          <a href="#top">Wallet</a>
+          <a href="#top">For sponsors</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Jani Green. This page is a product demo, not a live service.</span>
+      <span>Jani — Swahili for leaf.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---- leaf svg factory ----
+  function leafSVG(filled){
+    return '<svg class="'+(filled?'filled':'')+'" viewBox="0 0 24 24" fill="none"><path d="M4 20C4 9 12 4 21 4C21 13 16 20 7 20C5.5 20 4.6 20 4 20Z" fill="'+(filled?'#4F7A52':'#1B3328')+'"/></svg>';
+  }
+
+  // ===================== HERO DEMO =====================
+  var adToggle = document.getElementById('adToggle');
+  var roundToggle = document.getElementById('roundToggle');
+  var adSlot = document.getElementById('adSlot');
+  var rowAd = document.getElementById('rowAd');
+  var rowRound = document.getElementById('rowRound');
+  var totalVal = document.getElementById('totalVal');
+  var heroLeaves = document.getElementById('heroLeaves');
+  var heroPct = document.getElementById('heroPct');
+  var checkoutBtn = document.getElementById('checkoutBtn');
+
+  var BASE = 12000, AD_DISC = 180, ROUND_UP = 80;
+  var KITTY_GOAL = 50000;
+  var kitty = 3000; // starting balance
+  var TOTAL_LEAVES = 24;
+
+  function renderHeroLeaves(){
+    var filled = Math.round((kitty/KITTY_GOAL) * TOTAL_LEAVES);
+    var html = '';
+    for(var i=0;i<TOTAL_LEAVES;i++){ html += leafSVG(i < filled); }
+    heroLeaves.innerHTML = html;
+    heroPct.textContent = Math.min(100, Math.round((kitty/KITTY_GOAL)*100)) + '%';
+  }
+
+  function recalcTotal(){
+    var total = BASE;
+    if(adToggle.getAttribute('aria-checked') === 'true'){ total -= AD_DISC; rowAd.style.display='flex'; } else { rowAd.style.display='none'; }
+    if(roundToggle.getAttribute('aria-checked') === 'true'){ rowRound.style.display='flex'; } else { rowRound.style.display='none'; }
+    totalVal.textContent = 'KES ' + total.toLocaleString();
+  }
+
+  adToggle.addEventListener('click', function(){
+    var on = this.getAttribute('aria-checked') === 'true';
+    this.setAttribute('aria-checked', String(!on));
+    adSlot.classList.toggle('open', !on);
+    recalcTotal();
+  });
+
+  roundToggle.addEventListener('click', function(){
+    var on = this.getAttribute('aria-checked') === 'true';
+    this.setAttribute('aria-checked', String(!on));
+    recalcTotal();
+  });
+
+  checkoutBtn.addEventListener('click', function(){
+    if(roundToggle.getAttribute('aria-checked') === 'true'){
+      kitty = Math.min(KITTY_GOAL, kitty + ROUND_UP);
+    }
+    if(adToggle.getAttribute('aria-checked') === 'true'){
+      kitty = Math.min(KITTY_GOAL, kitty + 40); // a slice of the ad credit also flows to kitty
+    }
+    if(roundToggle.getAttribute('aria-checked') !== 'true' && adToggle.getAttribute('aria-checked') !== 'true'){
+      kitty = Math.min(KITTY_GOAL, kitty + 15); // small organic trickle so the demo always shows motion
+    }
+    renderHeroLeaves();
+    var orig = checkoutBtn.textContent;
+    checkoutBtn.textContent = 'Added to kitty ✓';
+    checkoutBtn.disabled = true;
+    setTimeout(function(){ checkoutBtn.textContent = orig; checkoutBtn.disabled = false; }, 900);
+  });
+
+  renderHeroLeaves();
+  recalcTotal();
+
+  // ===================== PILLAR 1: SCARCE ADVERTISING =====================
+  var chips = document.querySelectorAll('#chipRow .chip');
+  var adEmptyState = document.getElementById('adEmptyState');
+  var adResult = document.getElementById('adResult');
+  var slotStatus = document.getElementById('slotStatus');
+  var resSponsor = document.getElementById('resSponsor');
+  var resHeadline = document.getElementById('resHeadline');
+  var resBody = document.getElementById('resBody');
+  var resAmt = document.getElementById('resAmt');
+
+  var ADS = {
+    cooking:    { sponsor:'Sponsor · Nairobi Kitchen Co.', headline:'Knife sets, 12% off for enrollees', body:'You told us you\'re ready to learn. This is the only ad you\'ll see about kitchen gear this week.', amt:480 },
+    wood:       { sponsor:'Sponsor · Karura Timber Supply', headline:'Hardwood off-cuts bundle, 18% off', body:'Matched to your woodworking goal — no other lumber ads will reach your feed.', amt:620 },
+    vacation:   { sponsor:'Sponsor · Coastline Air', headline:'Mombasa route, KES 2,400 off return fare', body:'Shown once, to people actually saving for a coastal trip. Not a mass campaign.', amt:960 },
+    electronics:{ sponsor:'Sponsor · Mlolongo Electronics', headline:'Laptop bundle, 9% off + free bag', body:'Reserved for shoppers who\'ve marked electronics as a goal — that\'s you.', amt:1340 },
+  };
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var data = ADS[chip.dataset.cat];
+      resSponsor.textContent = data.sponsor;
+      resHeadline.textContent = data.headline;
+      resBody.textContent = data.body;
+      resAmt.textContent = 'KES ' + data.amt.toLocaleString();
+      adEmptyState.style.display = 'none';
+      adResult.classList.add('show');
+      slotStatus.textContent = 'Matched · 1 sponsor, 1 viewer';
+    });
+  });
+
+  // ===================== PILLAR 2: IMPULSE SAVING =====================
+  var goalGrid = document.getElementById('goalGrid');
+  var GOALS = [
+    { cat:'Electronics', name:'New laptop', target:80000, saved:24000, leaves:18, savers:['A','T'], colors:['#4F7A52','#C9A24B'] },
+    { cat:'Vacation', name:'Watamu beach trip', target:50000, saved:3000, leaves:24, savers:['M'], colors:['#B5613F'] },
+    { cat:'Education', name:'Woodworking workshop', target:15000, saved:9800, leaves:14, savers:['K','J','D'], colors:['#4F7A52','#B5613F','#C9A24B'] },
+  ];
+
+  function buildGoalCard(g, idx){
+    var card = document.createElement('div');
+    card.className = 'goal-card';
+    var filledCount = Math.round((g.saved/g.target)*g.leaves);
+    var leavesHTML = '';
+    for(var i=0;i<g.leaves;i++){ leavesHTML += leafSVG(i < filledCount); }
+    var avatarsHTML = g.savers.map(function(s,i){ return '<span style="background:'+g.colors[i % g.colors.length]+'">'+s+'</span>'; }).join('');
+
+    card.innerHTML =
+      '<div class="goal-top">'+
+        '<div><div class="goal-cat">'+g.cat+'</div><div class="goal-name">'+g.name+'</div></div>'+
+        '<div class="goal-amt">KES '+g.saved.toLocaleString()+' / '+g.target.toLocaleString()+'</div>'+
+      '</div>'+
+      '<div class="goal-leaves" data-leaves>'+leavesHTML+'</div>'+
+      '<div class="goal-pct" data-pct>'+Math.round((g.saved/g.target)*100)+'% saved</div>'+
+      '<div class="savers"><div class="saver-avatars">'+avatarsHTML+'</div><span class="savers-label">'+g.savers.length+' saving together</span></div>'+
+      '<div class="goal-actions">'+
+        '<button class="btn-mini" data-add="50">+ KES 50</button>'+
+        '<button class="btn-mini primary" data-add="500">+ KES 500</button>'+
+      '</div>';
+
+    var addBtns = card.querySelectorAll('[data-add]');
+    addBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var amt = parseInt(btn.getAttribute('data-add'), 10);
+        g.saved = Math.min(g.target, g.saved + amt);
+        var fc = Math.round((g.saved/g.target)*g.leaves);
+        var leafEls = card.querySelectorAll('[data-leaves] svg');
+        leafEls.forEach(function(el, i){ el.classList.toggle('filled', i < fc); });
+        card.querySelector('[data-pct]').textContent = Math.round((g.saved/g.target)*100) + '% saved';
+        card.querySelector('.goal-amt').textContent = 'KES ' + g.saved.toLocaleString() + ' / ' + g.target.toLocaleString();
+      });
+    });
+
+    return card;
+  }
+
+  GOALS.forEach(function(g, i){ goalGrid.appendChild(buildGoalCard(g, i)); });
+
+  // round-up illustration ticking through a few sample totals
+  var samples = [[4260,4300],[1875,1900],[7640,7700],[990,1000],[3120,3150]];
+  var si = 0;
+  setInterval(function(){
+    si = (si + 1) % samples.length;
+    document.getElementById('ruBefore').textContent = 'KES ' + samples[si][0].toLocaleString();
+    document.getElementById('ruAfter').textContent = 'KES ' + samples[si][1].toLocaleString();
+  }, 3200);
+
+})();
+</script>
+</body>
+</html>
